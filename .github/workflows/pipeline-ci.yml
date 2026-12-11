@@ -1,0 +1,23 @@
+# sends a main build of the qat flavor to firebase app distribution
+
+name: CI
+run-name: build ${{ github.run_number }} • ${{ github.event.head_commit.message }}
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  ci:
+    uses: jasrmg/Sirius/.github/workflows/pipeline-ci.yml@feat/android-distribution # pin the release sha after this workflow is published
+    with:
+      build: android
+      flavor: qat
+      firebase_app_id: "1:589077413147:android:657cfd020d21c98333a7be"
+      tester_group: juan-qat
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
