@@ -175,9 +175,11 @@ class HomePage extends GetView<HomeController> {
               child: Banner(
                 message: FlavorConfig.instance.flavorName,
                 location: BannerLocation.topEnd,
-                color: FlavorConfig.instance.isUAT
-                    ? Colors.orange
-                    : Colors.blue,
+                color: const {
+                  Flavor.dev: Color(0xFF0C4A6E),
+                  Flavor.qat: Color(0xFF92400E),
+                  Flavor.uat: Color(0xFF5B21B6),
+                }[FlavorConfig.instance.flavor]!,
               ),
             ),
         ],
