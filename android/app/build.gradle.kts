@@ -29,13 +29,22 @@ android {
 
     flavorDimensions += "environment"
     productFlavors {
+      // each non-prod flavor gets its own application id so all four installs sit side by side
+      create("dev") {
+        dimension = "environment"
+        applicationIdSuffix = ".dev"
+        versionNameSuffix = "-dev"
+        resValue("string", "app_name", "Juan by Juan DEV")
+      }
       create("uat") {
         dimension = "environment"
+        applicationIdSuffix = ".uat"
         versionNameSuffix ="-uat"
         resValue("string", "app_name", "Juan by Juan UAT")
       }
       create("qat") {
         dimension = "environment"
+        applicationIdSuffix = ".qat"
         versionNameSuffix ="-qat"
         resValue("string", "app_name", "Juan by Juan QAT")
       }

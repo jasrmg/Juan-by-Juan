@@ -1,8 +1,8 @@
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 /// app flavor config
-/// manage env specific settings (UAT, QAT, PROD)
-enum Flavor { uat, qat, prod }
+/// manage env specific settings (DEV, UAT, QAT, PROD)
+enum Flavor { dev, uat, qat, prod }
 
 /// flavor config manager
 /// loads and provides access to env variables
@@ -30,6 +30,9 @@ class FlavorConfig {
     // load correct .env file based on flavor
     String envFile;
     switch (flavor) {
+      case Flavor.dev:
+        envFile = 'assets/environments/.env.dev';
+        break;
       case Flavor.uat:
         envFile = 'assets/environments/.env.uat';
         break;
