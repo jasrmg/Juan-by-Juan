@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   validate:
-    uses: jasrmg/Sirius/.github/workflows/pipeline-validation.yml@7769b6c093e6901215f59259b449ba2c2d058aa7 # feat/android-distribution
+    uses: jasrmg/Sirius/.github/workflows/pipeline-validation.yml@616334e2020df4eb5a4620f9d838f574ccbe088e # feat/android-distribution
     with:
       build: android
       flavor: dev
