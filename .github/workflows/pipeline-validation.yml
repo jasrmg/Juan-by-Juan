@@ -1,0 +1,24 @@
+# sends a pull request build of the dev flavor to firebase app distribution
+
+name: Validation
+run-name: PR ${{ github.event.pull_request.number }} • ${{ github.event.pull_request.title }}
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+  actions: write
+
+jobs:
+  validate:
+    uses: jasrmg/Sirius/.github/workflows/pipeline-validation.yml@1ae5b3896832f831f4a3b22795aa407050d0a782 # feat/android-distribution
+    with:
+      build: android
+      flavor: dev
+      firebase_app_id: "1:589077413147:android:713514cba11391c433a7be"
+      tester_group: juan-dev
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

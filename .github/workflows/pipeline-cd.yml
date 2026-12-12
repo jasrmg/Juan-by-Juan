@@ -1,0 +1,37 @@
+# builds the chosen uat or prod flavor and uploads it to firebase app distribution
+
+name: CD
+run-name: deploy ${{ inputs.flavor }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      flavor:
+        description: Environment to build and upload
+        type: choice
+        options:
+          - uat
+          - prod
+        default: uat
+      release_notes:
+        description: Notes sent with the upload. Empty uses the latest commit subject
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  packages: read
+  actions: write
+
+jobs:
+  deploy:
+    uses: jasrmg/Sirius/.github/workflows/pipeline-cd.yml@1ae5b3896832f831f4a3b22795aa407050d0a782 # feat/android-distribution
+    with:
+      build: android
+      flavor: ${{ inputs.flavor }}
+      firebase_app_id: ${{ inputs.flavor == 'prod' && '1:589077413147:android:9a51d609cac3c80033a7be' || '1:589077413147:android:896cf529e42acf2a33a7be' }}
+      tester_group: ${{ inputs.flavor == 'prod' && 'juan-prod' || 'juan-uat' }}
+      release_notes: ${{ inputs.release_notes }}
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
