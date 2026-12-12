@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-labelledby="pipeline-title pipeline-desc">
+  <title id="pipeline-title">Juan-by-Juan pipeline</title>
+  <desc id="pipeline-desc">A pull request builds, tests, and uploads the dev apk. A merge to main does the same for qat. A manual run builds and uploads uat or production.</desc>
+  <rect width="1120" height="500" fill="#101114"/>
+
+  <text x="32" y="58" fill="#f4f1ea" font-family="Georgia, 'Palatino Linotype', Palatino, serif" font-size="40">Pipeline</text>
+  <text x="34" y="84" fill="#9a9ba3" font-family="Segoe UI, system-ui, sans-serif" font-size="16">Sirius workflows, called from this repo.</text>
+
+  <text x="32" y="124" fill="#8d8f98" font-family="Consolas, ui-monospace, monospace" font-size="12" letter-spacing="2.2">PULL REQUEST</text>
+  <rect x="32" y="140" width="190" height="72" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="127" y="170" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Pull request</text>
+  <text x="127" y="190" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">targets main</text>
+  <line x1="222" y1="176" x2="250" y2="176" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="250,172 258,176 250,180" fill="#d7d8de"/>
+  <rect x="258" y="140" width="190" height="72" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="353" y="170" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Build dev apk</text>
+  <text x="353" y="190" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">flavor dev</text>
+  <line x1="448" y1="176" x2="476" y2="176" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="476,172 484,176 476,180" fill="#d7d8de"/>
+  <rect x="484" y="140" width="170" height="72" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="569" y="170" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Test</text>
+  <text x="569" y="190" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">flutter test</text>
+  <line x1="654" y1="176" x2="682" y2="176" stroke="#009688"/>
+  <polygon points="682,172 690,176 682,180" fill="#009688"/>
+  <rect x="690" y="140" width="180" height="72" rx="8" fill="#16181d" stroke="#009688" stroke-width="1.5"/>
+  <text x="780" y="170" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Upload</text>
+  <text x="780" y="190" text-anchor="middle" fill="#009688" font-family="Consolas, ui-monospace, monospace" font-size="12">juan-dev</text>
+  <line x1="870" y1="176" x2="898" y2="176" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="898,172 906,176 898,180" fill="#d7d8de"/>
+  <rect x="906" y="140" width="180" height="72" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="996" y="170" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Pipeline result</text>
+  <text x="996" y="190" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">required to merge</text>
+
+  <text x="32" y="252" fill="#8d8f98" font-family="Consolas, ui-monospace, monospace" font-size="12" letter-spacing="2.2">MERGE TO MAIN</text>
+  <rect x="32" y="268" width="190" height="72" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="127" y="298" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Push to main</text>
+  <text x="127" y="318" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">after squash merge</text>
+  <line x1="222" y1="304" x2="250" y2="304" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="250,300 258,304 250,308" fill="#d7d8de"/>
+  <rect x="258" y="268" width="190" height="72" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="353" y="298" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Build qat apk</text>
+  <text x="353" y="318" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">flavor qat</text>
+  <line x1="448" y1="304" x2="476" y2="304" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="476,300 484,304 476,308" fill="#d7d8de"/>
+  <rect x="484" y="268" width="170" height="72" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="569" y="298" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Test</text>
+  <text x="569" y="318" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">flutter test</text>
+  <line x1="654" y1="304" x2="682" y2="304" stroke="#009688"/>
+  <polygon points="682,300 690,304 682,308" fill="#009688"/>
+  <rect x="690" y="268" width="180" height="72" rx="8" fill="#16181d" stroke="#009688" stroke-width="1.5"/>
+  <text x="780" y="298" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Upload</text>
+  <text x="780" y="318" text-anchor="middle" fill="#009688" font-family="Consolas, ui-monospace, monospace" font-size="12">juan-qat</text>
+
+  <text x="32" y="380" fill="#8d8f98" font-family="Consolas, ui-monospace, monospace" font-size="12" letter-spacing="2.2">MANUAL</text>
+  <rect x="32" y="396" width="190" height="72" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="127" y="426" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Run CD</text>
+  <text x="127" y="446" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">uat or prod</text>
+  <line x1="222" y1="432" x2="250" y2="432" stroke="#d7d8de" stroke-opacity="0.75"/>
+  <polygon points="250,428 258,432 250,436" fill="#d7d8de"/>
+  <rect x="258" y="396" width="190" height="72" rx="8" fill="#16181d" stroke="#d7d8de" stroke-opacity="0.5"/>
+  <text x="353" y="426" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Build apk</text>
+  <text x="353" y="446" text-anchor="middle" fill="#9a9ba3" font-family="Consolas, ui-monospace, monospace" font-size="12">upload only</text>
+  <line x1="448" y1="432" x2="476" y2="432" stroke="#009688"/>
+  <polygon points="476,428 484,432 476,436" fill="#009688"/>
+  <rect x="484" y="396" width="220" height="72" rx="8" fill="#16181d" stroke="#009688" stroke-width="1.5"/>
+  <text x="594" y="426" text-anchor="middle" fill="#f4f1ea" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Upload</text>
+  <text x="594" y="446" text-anchor="middle" fill="#009688" font-family="Consolas, ui-monospace, monospace" font-size="12">juan-uat or juan-prod</text>
+</svg>
