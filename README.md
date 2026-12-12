@@ -1,5 +1,7 @@
 # Juan-by-Juan
 
+[![CI](https://img.shields.io/github/actions/workflow/status/jasrmg/Juan-by-Juan/pipeline-ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&style=for-the-badge)](https://github.com/jasrmg/Juan-by-Juan/actions/workflows/pipeline-ci.yml)
+
 A Flutter-based, offline-first bill-splitting app that lets users itemize expenses, assign who pays for each item, and calculate accurate per-person totals using local SQLite storage.
 
 ## Features
@@ -17,7 +19,7 @@ A Flutter-based, offline-first bill-splitting app that lets users itemize expens
 - **Offline-First**: All data stored locally in SQLite - no internet required
 
 ### Technical Features
-- **App Flavors**: UAT, QAT, and PROD environments with visual flavor badges
+- **App Flavors**: Dev, QAT, UAT, and production. Dev, QAT, and UAT show a corner ribbon. Production stays plain.
 - **Light & Dark Mode**: Automatic theme switching based on system preferences
 - **Input Validation**: Prevents empty names, negative prices, and duplicate entries
 - **Error Handling**: Centralized error management with user-friendly messages
@@ -40,6 +42,11 @@ A Flutter-based, offline-first bill-splitting app that lets users itemize expens
 - Physical device or emulator
 
 ### Run Commands
+
+**Dev**
+```bash
+flutter run --flavor dev --dart-define=FLAVOR=dev
+```
 
 **UAT (User Acceptance Testing)**
 ```bash
@@ -67,6 +74,12 @@ flutter build apk --flavor prod --dart-define=FLAVOR=prod
 ```bash
 flutter build appbundle --flavor prod --dart-define=FLAVOR=prod
 ```
+
+## Pipeline
+
+[![A pull request uploads dev, main uploads qat, and a manual run uploads uat or production](docs/juan-pipeline.svg)](docs/juan-pipeline.svg)
+
+Pull requests, merges to `main`, and a manual run call the [Sirius](https://github.com/jasrmg/Sirius) workflows, version 1.2.0. A pull request builds the dev apk, runs the Flutter tests, and uploads it to Firebase App Distribution for the `juan-dev` group. A merge to `main` does the same for qat and `juan-qat`. The CD workflow builds uat or prod and uploads it to that group. The four Android apps use different application ids, so they install side by side. `validate / Task - Pipeline result` is required to merge.
 
 ## Project Structure
 
@@ -102,4 +115,4 @@ lib/
 
 ## License
 
-Copyright © 2026 jasrmgdev. All rights reserved.
+Copyright © 2026 jasrmg.dev. All rights reserved.
