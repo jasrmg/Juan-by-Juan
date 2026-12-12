@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   ci:
-    uses: jasrmg/Sirius/.github/workflows/pipeline-ci.yml@cd02ae4cd18a27d70e7af98f562236451ef18647 # feat/android-distribution
+    uses: jasrmg/Sirius/.github/workflows/pipeline-ci.yml@1ae5b3896832f831f4a3b22795aa407050d0a782 # feat/android-distribution
     with:
       build: android
       flavor: qat
